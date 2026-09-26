@@ -1,0 +1,56 @@
+/* Core structure */
+.explorer-container {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  font-size: 14px;
+  color: #333333;
+  user-select: none;
+}
+
+/* Individual node wrapper */
+.explorer-item {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+/* Hover indicator */
+.explorer-item:hover {
+  background-color: #f0f0f0;
+}
+
+/* Icons & names layout */
+.item-icon {
+  margin-right: 6px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 16px;
+}
+
+.item-name {
+  flex-grow: 1;
+}
+
+/* Smooth expansion arrows instead of + / - text buttons */
+.expand-arrow {
+  font-size: 10px;
+  color: #777777;
+  transition: transform 0.2s ease;
+  margin-left: auto; /* Pushes the arrow to the right edge */
+  padding: 2px 6px;
+}
+
+.expand-arrow.open {
+  transform: rotate(90deg);
+}
+
+/* Sub-items container with a subtle vertical guide line */
+.explorer-children {
+  margin-left: 12px;
+  padding-left: 10px;
+  border-left: 1px solid #e5e5e5; /* Indentation guide line */
+}
