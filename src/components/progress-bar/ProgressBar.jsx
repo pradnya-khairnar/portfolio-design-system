@@ -1,22 +1,29 @@
-const ProgressBar = ({ value = 0, max = 100, color = "#3b82f6" }) => {
+const ProgressBar = ({ value = 0, max = 100, color = "var(--color-primary)" }) => {
   let percentage = Math.min(Math.max((value / max) * 100, 0), 100);
 
   const containerStyle = {
     width: "100%",
-    backgroundColor: "#e5e7eb",
-    borderRadius: "50px",
-    height: "24px",
+    backgroundColor: "var(--color-primary-soft)",
+    border: "var(--border-width) solid var(--color-border)",
+    borderRadius: "var(--radius-pill)",
+    height: "var(--size-progress-height)",
     overflow: "hidden",
+    boxShadow: "var(--shadow-sm)",
   };
   const fillerStyle = {
     backgroundColor: color,
     width: `${percentage}%`,
     height: "100%",
-    transition: "width 0.3s ease-in-out",
+    transition: "width var(--duration-base) var(--ease-standard)",
     display: "flex",
     alignItems: "center",
     justifyContent: "flex-end",
     paddingRight: "10px",
+    color: "var(--color-on-primary)",
+    fontFamily: "var(--font-body)",
+    fontSize: "var(--text-xs)",
+    fontWeight: "var(--font-weight-semibold)",
+    borderRadius: "var(--radius-pill)",
   };
 
   return (

@@ -8,23 +8,23 @@ export const BentoCard = ({
   return (
     <div
       onClick={onClick}
-      className={`relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/85 p-6 backdrop-blur-xl transition-all duration-300 hover:border-slate-700 hover:bg-slate-900 shadow-xl ${
+      className={`relative overflow-hidden rounded-card border border-border border-l-4 border-l-primary bg-surface p-6 transition-all duration-300 hover:border-border-strong hover:border-l-primary hover:shadow-xl shadow-md ${
         onClick ? "cursor-pointer group" : ""
       } ${className}`}
     >
       {(title || subtitle) && (
         <div className="mb-4">
           {title && (
-            <h3 className="text-lg font-semibold text-slate-100 tracking-tight">
+            <h3 className="text-lg font-bold text-heading tracking-tight">
               {title}
             </h3>
           )}
           {subtitle && (
-            <p className="text-sm text-slate-400 mt-0.5">{subtitle}</p>
+            <p className="text-sm text-muted mt-0.5">{subtitle}</p>
           )}
         </div>
       )}
-      <div className="text-slate-300">{children}</div>
+      <div className="text-body">{children}</div>
     </div>
   );
 };

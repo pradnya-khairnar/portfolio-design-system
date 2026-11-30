@@ -16,6 +16,7 @@ export default meta;
 export const Default = {
   args: {
     title: "Senior Frontend Engineer",
+    className:'w-full',
     children: (
       <p className="text-sm text-slate-400">
         9.5+ years of experience building scalable enterprise web applications
@@ -29,6 +30,7 @@ export const WithSubtitle = {
   args: {
     title: "Angular 17 Migration",
     subtitle: "Enterprise Architecture",
+    className:'w-1/2',
     children: (
       <p className="text-sm text-slate-400">
         Owned end-to-end migration strategy for a 60+ component production
@@ -42,6 +44,7 @@ export const InteractiveProjectCard = {
   args: {
     title: "QuizArena",
     subtitle: "React & Vite",
+    className:'w-2/3',
     onClick: () => alert("Navigating to GitHub repository..."),
     children: (
       <div className="flex items-center justify-between mt-2">

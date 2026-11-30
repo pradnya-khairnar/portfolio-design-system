@@ -1,4 +1,5 @@
-// .storybook/main.js
+import tailwindcss from "@tailwindcss/vite";
+
 export default {
   stories: ["../src/components/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
   addons: [
@@ -9,5 +10,9 @@ export default {
   framework: {
     name: "@storybook/react-vite",
     options: {},
+  },
+   async viteFinal(config) {
+    config.plugins = [...(config.plugins || []), tailwindcss()];
+    return config;
   },
 };

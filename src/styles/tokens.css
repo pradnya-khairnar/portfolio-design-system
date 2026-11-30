@@ -1,0 +1,194 @@
+/* =========================================================
+   DESIGN TOKENS: single source of truth
+   - @theme static  → tokens that also generate Tailwind utilities
+   - :root          → tokens used via var() or arbitrary values
+   - [data-theme="dark"] → dark overrides
+   ========================================================= */
+
+@theme static {
+  /* ---------- Colors (light) ---------- */
+  --color-primary: #10b981;
+  --color-primary-hover: #059669;
+  --color-primary-soft: #ecfdf5;
+  --color-primary-border: #a7f3d0;
+  --color-on-primary: #ffffff;
+
+  --color-page: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-dark: #0f172a;
+
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  --color-heading: #0f172a;
+  --color-body: #475569;
+  --color-muted: #64748b;
+
+  /* ---------- Font families ---------- */
+  --font-heading: "Raleway", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---------- Font weights ---------- */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* ---------- Font sizes ---------- */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  /* ---------- Line heights ---------- */
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-normal: 1.6;
+
+  /* ---------- Letter spacing ---------- */
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-widest: 0.15em;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+
+  /* ---------- Shadows (theme-aware via --shadow-color) ---------- */
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-md: 0 4px 6px -1px rgb(var(--shadow-color) / 0.1);
+  --shadow-lg: 0 10px 25px -5px rgb(var(--shadow-color) / 0.12);
+  --shadow-accent: 0 4px 12px rgb(16 185 129 / 0.15);
+
+  /* ---------- Easing ---------- */
+  --ease-standard: ease-in-out;
+}
+
+
+:root {
+  --shadow-color: 15 23 42;
+
+  /* ---------- Spacing scale ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* ---------- Component spacing ---------- */
+  --padding-card: 1.5rem;
+  --padding-control-x: 1.25rem;
+  --padding-control-y: 0.75rem;
+  --gap-stack: 0.75rem;
+
+  /* ---------- Borders ---------- */
+  --border-width: 1px;
+  --border-width-accent: 4px;
+  --border-width-guide: 2px;
+
+  /* ---------- Focus ring ---------- */
+  --ring-color: var(--color-primary);
+  --ring-width: 2px;
+  --ring-offset: 2px;
+
+  /* ---------- Opacity ---------- */
+  --opacity-disabled: 0.5;
+  --opacity-hover-overlay: 0.08;
+  --opacity-backdrop: 0.6;
+
+  /* ---------- Z-index ---------- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-modal: 1300;
+  --z-toast: 1400;
+
+  /* ---------- Layout ---------- */
+  --container-max: 1280px;
+  --navbar-height: 4.5rem;
+  --content-width-prose: 65ch;
+
+  /* ---------- Sizing ---------- */
+  --size-control-sm: 2rem;
+  --size-control-md: 2.5rem;
+  --size-control-lg: 3rem;
+  --size-icon-sm: 1rem;
+  --size-icon-md: 1.5rem;
+  --size-progress-height: 1.5rem;
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+
+  /* ---------- Effects ---------- */
+  --blur-backdrop: 12px;
+  --gradient-primary: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  --overlay-scrim: rgb(15 23 42 / 0.5);
+}
+
+/* =========================================================
+   DARK THEME: only override what changes
+   ========================================================= */
+[data-theme="dark"] {
+  --color-primary: #34d399;
+  --color-primary-hover: #10b981;
+  --color-primary-soft: #064e3b;
+  --color-primary-border: #065f46;
+  --color-on-primary: #022c22;
+
+  --color-page: #020617;
+  --color-surface: #0f172a;
+  --color-surface-dark: #020617;
+
+  --color-border: #1e293b;
+  --color-border-strong: #334155;
+
+  --color-heading: #f1f5f9;
+  --color-body: #cbd5e1;
+  --color-muted: #94a3b8;
+
+  --shadow-color: 0 0 0;
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(var(--shadow-color) / 0.5);
+  --shadow-lg: 0 10px 25px -5px rgb(var(--shadow-color) / 0.55);
+  --shadow-accent: 0 4px 12px rgb(52 211 153 / 0.2);
+
+  --overlay-scrim: rgb(2 6 23 / 0.7);
+}
+
+/* =========================================================
+   GLOBAL BASE STYLES
+   ========================================================= */
+@layer base {
+  body {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--color-body);
+    background-color: var(--color-page);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-heading);
+    line-height: var(--leading-tight);
+  }
+
+  :focus-visible {
+    outline: var(--ring-width) solid var(--ring-color);
+    outline-offset: var(--ring-offset);
+  }
+}

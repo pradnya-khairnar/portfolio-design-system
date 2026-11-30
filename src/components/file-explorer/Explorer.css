@@ -1,56 +1,82 @@
+/* ---------------- Explorer.css ---------------- */
+
 /* Core structure */
 .explorer-container {
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
-  font-size: 14px;
-  color: #333333;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-body);
   user-select: none;
 }
 
-/* Individual node wrapper */
+/* ROOT row: card style (box, accent bar, shadow) */
 .explorer-item {
   display: flex;
   align-items: center;
-  padding: 4px 8px;
-  border-radius: 4px;
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-1) 0;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-left: var(--border-width-accent) solid var(--color-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  font-weight: var(--font-weight-medium);
+  transition: all var(--duration-base) var(--ease-standard);
 }
 
-/* Hover indicator */
 .explorer-item:hover {
-  background-color: #f0f0f0;
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+  border-left-color: var(--color-primary);
+  color: var(--color-primary-hover);
+  box-shadow: var(--shadow-accent);
+}
+
+/* ALL OTHER rows (inside .explorer-children): flat style, no box */
+.explorer-children .explorer-item {
+  padding: var(--space-2) var(--space-3);
+  margin: 2px 0;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: var(--radius-md);
+}
+
+.explorer-children .explorer-item:hover {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-hover);
+  box-shadow: none;
 }
 
 /* Icons & names layout */
 .item-icon {
-  margin-right: 6px;
+  margin-right: var(--space-2);
   display: inline-flex;
   align-items: center;
-  font-size: 16px;
+  font-size: var(--text-base);
 }
 
 .item-name {
   flex-grow: 1;
 }
 
-/* Smooth expansion arrows instead of + / - text buttons */
+/* Expansion arrow */
 .expand-arrow {
   font-size: 10px;
-  color: #777777;
-  transition: transform 0.2s ease;
-  margin-left: auto; /* Pushes the arrow to the right edge */
+  color: var(--color-primary);
+  transition: transform var(--duration-base) var(--ease-standard);
+  margin-left: auto;
   padding: 2px 6px;
 }
 
 .expand-arrow.open {
   transform: rotate(90deg);
+  color: var(--color-primary-hover);
 }
 
-/* Sub-items container with a subtle vertical guide line */
+/* Sub-items container with indentation guide line */
 .explorer-children {
-  margin-left: 12px;
-  padding-left: 10px;
-  border-left: 1px solid #e5e5e5; /* Indentation guide line */
+  margin-left: var(--space-4);
+  padding-left: var(--space-3);
+  border-left: var(--border-width-guide) solid var(--color-primary-border);
 }
