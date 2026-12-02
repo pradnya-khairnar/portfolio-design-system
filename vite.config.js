@@ -2,6 +2,7 @@
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
 import { defineConfig } from "vite";
+import { resolve } from 'node:path';
 
 // https://vite.dev/config/
 import path from "node:path";
@@ -23,6 +24,24 @@ export default defineConfig({
       presets: [reactCompilerPreset()],
     }),
   ],
+  build: {
+    lib: {
+      entry: resolve(__dirname, 'src/index.jsx'),
+      formats: ['es'],
+      fileName: () => 'index.js',
+    },
+    rollupOptions: {
+      external: ['react', 'react-dom', 'react/jsx-runtime'],
+      output: {
+        assetFileNames: (assetInfo) => {
+          if (assetInfo.name && assetInfo.name.endsWith('.css')) {
+            return 'styles.css';
+          }
+          return assetInfo.name;
+        },
+      },
+    },
+  },
   test: {
     projects: [
       {

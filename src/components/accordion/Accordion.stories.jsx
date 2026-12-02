@@ -1,8 +1,8 @@
-import Accordian from "./Accordian";
+import Accordion from "./Accordion";
 
 const meta = {
-  title: "Components/Accordian",
-  component: Accordian,
+  title: "Components/Accordion",
+  component: Accordion,
   tags: ["autodocs"],
   argTypes: { accordionData: { control: "[]" } },
 };

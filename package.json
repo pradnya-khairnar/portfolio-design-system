@@ -1,12 +1,14 @@
 {
   "name": "portfolio-design-system",
-  "private": true,
-  "version": "0.0.0",
+  "private": false,
+  "version": "0.1.0",
   "type": "module",
   "main": "./src/index.jsx",
   "exports": {
-    ".": "./src/index.jsx",
-    "./style.css": "./src/index.css"
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/styles.css"
   },
   "scripts": {
     "dev": "vite",
@@ -16,6 +18,9 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
+  "files": [
+    "dist"
+  ],
   "dependencies": {
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
@@ -52,5 +57,9 @@
     "tailwindcss": "^4.3.3",
     "vite": "^8.3.0",
     "vitest": "latest"
+  },
+  "peerDependencies": {
+    "react": " ^19.0.0",
+    "react-dom": " ^19.0.0"
   }
 }
