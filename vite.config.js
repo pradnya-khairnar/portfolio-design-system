@@ -18,6 +18,9 @@ export default defineConfig({
       },
     }),
   ],
+  optimizeDeps: {
+    exclude: ['portfolio-design-system'],
+  },
   build: {
     lib: {
       entry: resolve(dirname, "src/index.jsx"),
