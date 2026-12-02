@@ -189,7 +189,7 @@ function m(t) {
 	return i[10] !== m || i[11] !== h ? (g = /* @__PURE__ */ r("div", { children: [m, h] }), i[10] = m, i[11] = h, i[12] = g) : g = i[12], g;
 }
 //#endregion
-//#region src/components/timeline/Timeline.jsx
+//#region src/components/timeline/timeline.jsx
 function h(e) {
 	let t = (0, c.c)(14), { title: i, icon: a, timelineData: o, className: s } = e, l;
 	t[0] === o ? l = t[1] : (l = o === void 0 ? [] : o, t[0] = o, t[1] = l);
