@@ -8,7 +8,7 @@
     ".": {
       "import": "./dist/index.js"
     },
-    "./style.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css"
   },
   "scripts": {
     "dev": "vite",
