@@ -1,4 +1,4 @@
-export function Timeline({ title, icon, timelineData = [], className = "" }) {
+export function Timeline({ title, icon=null, timelineData = [], className = "" }) {
     if (!timelineData || timelineData.length === 0) {
         return (
             <p className="text-sm text-muted">

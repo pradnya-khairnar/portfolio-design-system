@@ -1,4 +1,4 @@
-import Timeline from "./timeline/Timeline";
+import Timeline from "./timeline";
 
 const BriefcaseIcon = () => (
     <svg
