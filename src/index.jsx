@@ -12,4 +12,5 @@ export { default as Pill } from "./components/pill/Pill";
 export { default as ProgressBar } from "./components/progress-bar/ProgressBar";
 export { default as Tabs } from "./components/tabs/Tabs";
 export { default as Timeline } from "./components/timeline/timeline";
+export { default as MediaContentBlock } from "./components/media-content-block/MediaContentBlock";
 

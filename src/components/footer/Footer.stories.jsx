@@ -25,7 +25,7 @@ export default {
         contactTitle: "Say Hello",
         addressLines: ["Hinjawadi, Pune", "Maharashtra, India"],
         phone: "",
-        email: "pradnya@example.com",
+        email: "khairnarpradnya5@gmail.com",
         copyrightHolder: "Pradnya",
         creditText: "Crafted with Design Tokens",
         showScrollTop: false, // false in stories so the fixed button doesn't float over docs UI
